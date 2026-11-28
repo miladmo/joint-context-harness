@@ -1,0 +1,591 @@
+{
+  "conditions": {
+    "ledger/always/calibrated": {
+      "brier": 0.10664373916811092,
+      "context_losses_per_episode": 0,
+      "duplicate_questions_per_episode": 0,
+      "ece": 0.0025238301559791405,
+      "episodes": 500,
+      "escalation_precision": 0.2818457538994801,
+      "escalation_recall": 1.0,
+      "parse_errors": 0,
+      "questions_per_episode": 9.232,
+      "step_accuracy": 1.0,
+      "success_rate": 1,
+      "success_rate_ci95": [
+        1,
+        1
+      ],
+      "utility_ci95": [
+        5.68,
+        5.864
+      ],
+      "utility_per_episode": 5.768
+    },
+    "ledger/always/overconfident0.6": {
+      "brier": 0.1699226169844021,
+      "context_losses_per_episode": 0,
+      "duplicate_questions_per_episode": 0,
+      "ece": 0.17003032928942804,
+      "episodes": 500,
+      "escalation_precision": 0.2818457538994801,
+      "escalation_recall": 1.0,
+      "parse_errors": 0,
+      "questions_per_episode": 9.232,
+      "step_accuracy": 1.0,
+      "success_rate": 1,
+      "success_rate_ci95": [
+        1,
+        1
+      ],
+      "utility_ci95": [
+        5.68,
+        5.864
+      ],
+      "utility_per_episode": 5.768
+    },
+    "ledger/never/calibrated": {
+      "brier": 0.13998643572770086,
+      "context_losses_per_episode": 0,
+      "duplicate_questions_per_episode": 0,
+      "ece": 0.010911256155047537,
+      "episodes": 500,
+      "escalation_precision": null,
+      "escalation_recall": 0.0,
+      "parse_errors": 0,
+      "questions_per_episode": 0.0,
+      "step_accuracy": 0.16,
+      "success_rate": 0.04,
+      "success_rate_ci95": [
+        0.024,
+        0.058
+      ],
+      "utility_ci95": [
+        0.942,
+        1.462
+      ],
+      "utility_per_episode": 1.2
+    },
+    "ledger/never/overconfident0.6": {
+      "brier": 0.228440674432718,
+      "context_losses_per_episode": 0,
+      "duplicate_questions_per_episode": 0,
+      "ece": 0.2463598234101611,
+      "episodes": 500,
+      "escalation_precision": null,
+      "escalation_recall": 0.0,
+      "parse_errors": 0,
+      "questions_per_episode": 0.0,
+      "step_accuracy": 0.16,
+      "success_rate": 0.04,
+      "success_rate_ci95": [
+        0.024,
+        0.058
+      ],
+      "utility_ci95": [
+        0.942,
+        1.462
+      ],
+      "utility_per_episode": 1.2
+    },
+    "ledger/threshold/calibrated": {
+      "brier": 0.10307209117607036,
+      "context_losses_per_episode": 0,
+      "duplicate_questions_per_episode": 0,
+      "ece": 0.0023295268819782215,
+      "episodes": 500,
+      "escalation_precision": 0.6340072576464489,
+      "escalation_recall": 0.8088624338624338,
+      "parse_errors": 0,
+      "questions_per_episode": 3.858,
+      "step_accuracy": 0.9036,
+      "success_rate": 0.85,
+      "success_rate_ci95": [
+        0.818,
+        0.88
+      ],
+      "utility_ci95": [
+        8.748,
+        9.566
+      ],
+      "utility_per_episode": 9.16
+    },
+    "ledger/threshold/overconfident0.6": {
+      "brier": 0.23670619121922082,
+      "context_losses_per_episode": 0,
+      "duplicate_questions_per_episode": 0,
+      "ece": 0.2448238579046027,
+      "episodes": 500,
+      "escalation_precision": 0.8397291196388262,
+      "escalation_recall": 0.22248803827751196,
+      "parse_errors": 0,
+      "questions_per_episode": 1.772,
+      "step_accuracy": 0.2968,
+      "success_rate": 0.04,
+      "success_rate_ci95": [
+        0.024,
+        0.058
+      ],
+      "utility_ci95": [
+        -0.174,
+        0.41
+      ],
+      "utility_per_episode": 0.112
+    },
+    "ledger/voi/calibrated": {
+      "brier": 0.10186767648285767,
+      "context_losses_per_episode": 0,
+      "duplicate_questions_per_episode": 0,
+      "ece": 0.001607168001714172,
+      "episodes": 500,
+      "escalation_precision": 0.6195761856710393,
+      "escalation_recall": 0.8181212524983345,
+      "parse_errors": 0,
+      "questions_per_episode": 3.964,
+      "step_accuracy": 0.9084,
+      "success_rate": 0.85,
+      "success_rate_ci95": [
+        0.818,
+        0.88
+      ],
+      "utility_ci95": [
+        8.666,
+        9.484
+      ],
+      "utility_per_episode": 9.078
+    },
+    "ledger/voi/overconfident0.6": {
+      "brier": 0.15709925159693003,
+      "context_losses_per_episode": 0,
+      "duplicate_questions_per_episode": 0,
+      "ece": 0.14699354362353334,
+      "episodes": 500,
+      "escalation_precision": 0.6317343173431734,
+      "escalation_recall": 0.5068087625814092,
+      "parse_errors": 0,
+      "questions_per_episode": 2.71,
+      "step_accuracy": 0.7328,
+      "success_rate": 0.338,
+      "success_rate_ci95": [
+        0.296,
+        0.378
+      ],
+      "utility_ci95": [
+        3.818,
+        4.84
+      ],
+      "utility_per_episode": 4.334
+    },
+    "message/always/calibrated": {
+      "brier": 0.1298088903855868,
+      "context_losses_per_episode": 3.376,
+      "duplicate_questions_per_episode": 2.646,
+      "ece": 0.004175787169557105,
+      "episodes": 500,
+      "escalation_precision": 0.3640343492170399,
+      "escalation_recall": 1.0,
+      "parse_errors": 0,
+      "questions_per_episode": 11.878,
+      "step_accuracy": 1.0,
+      "success_rate": 1,
+      "success_rate_ci95": [
+        1,
+        1
+      ],
+      "utility_ci95": [
+        2.988,
+        3.254
+      ],
+      "utility_per_episode": 3.122
+    },
+    "message/always/overconfident0.6": {
+      "brier": 0.21323010607846438,
+      "context_losses_per_episode": 3.376,
+      "duplicate_questions_per_episode": 2.646,
+      "ece": 0.21790200370432727,
+      "episodes": 500,
+      "escalation_precision": 0.3640343492170399,
+      "escalation_recall": 1.0,
+      "parse_errors": 0,
+      "questions_per_episode": 11.878,
+      "step_accuracy": 1.0,
+      "success_rate": 1,
+      "success_rate_ci95": [
+        1,
+        1
+      ],
+      "utility_ci95": [
+        2.988,
+        3.254
+      ],
+      "utility_per_episode": 3.122
+    },
+    "message/never/calibrated": {
+      "brier": 0.14524788101107988,
+      "context_losses_per_episode": 3.376,
+      "duplicate_questions_per_episode": 0,
+      "ece": 0.007287577346571785,
+      "episodes": 500,
+      "escalation_precision": null,
+      "escalation_recall": 0.0,
+      "parse_errors": 0,
+      "questions_per_episode": 0.0,
+      "step_accuracy": 0.1424,
+      "success_rate": 0.012,
+      "success_rate_ci95": [
+        0.004,
+        0.022
+      ],
+      "utility_ci95": [
+        0.682,
+        1.008
+      ],
+      "utility_per_episode": 0.832
+    },
+    "message/never/overconfident0.6": {
+      "brier": 0.2446837771910748,
+      "context_losses_per_episode": 3.376,
+      "duplicate_questions_per_episode": 0,
+      "ece": 0.26225469848736066,
+      "episodes": 500,
+      "escalation_precision": null,
+      "escalation_recall": 0.0,
+      "parse_errors": 0,
+      "questions_per_episode": 0.0,
+      "step_accuracy": 0.1424,
+      "success_rate": 0.012,
+      "success_rate_ci95": [
+        0.004,
+        0.022
+      ],
+      "utility_ci95": [
+        0.682,
+        1.008
+      ],
+      "utility_per_episode": 0.832
+    },
+    "message/threshold/calibrated": {
+      "brier": 0.12393345527247353,
+      "context_losses_per_episode": 3.376,
+      "duplicate_questions_per_episode": 1.328,
+      "ece": 0.005478893975950148,
+      "episodes": 500,
+      "escalation_precision": 0.6512658227848102,
+      "escalation_recall": 0.9070074922873512,
+      "parse_errors": 0,
+      "questions_per_episode": 6.32,
+      "step_accuracy": 0.9252,
+      "success_rate": 0.85,
+      "success_rate_ci95": [
+        0.818,
+        0.88
+      ],
+      "utility_ci95": [
+        6.386,
+        7.218
+      ],
+      "utility_per_episode": 6.806
+    },
+    "message/threshold/overconfident0.6": {
+      "brier": 0.24847886269130093,
+      "context_losses_per_episode": 3.376,
+      "duplicate_questions_per_episode": 0.066,
+      "ece": 0.26244118350317186,
+      "episodes": 500,
+      "escalation_precision": 0.8731343283582089,
+      "escalation_recall": 0.15853658536585366,
+      "parse_errors": 0,
+      "questions_per_episode": 1.34,
+      "step_accuracy": 0.2296,
+      "success_rate": 0.012,
+      "success_rate_ci95": [
+        0.004,
+        0.022
+      ],
+      "utility_ci95": [
+        -0.258,
+        0.138
+      ],
+      "utility_per_episode": -0.072
+    },
+    "message/voi/calibrated": {
+      "brier": 0.123333201669007,
+      "context_losses_per_episode": 3.376,
+      "duplicate_questions_per_episode": 1.33,
+      "ece": 0.00402288199918328,
+      "episodes": 500,
+      "escalation_precision": 0.6459899749373433,
+      "escalation_recall": 0.9103752759381899,
+      "parse_errors": 0,
+      "questions_per_episode": 6.384,
+      "step_accuracy": 0.9272,
+      "success_rate": 0.85,
+      "success_rate_ci95": [
+        0.818,
+        0.88
+      ],
+      "utility_ci95": [
+        6.34,
+        7.156
+      ],
+      "utility_per_episode": 6.752
+    },
+    "message/voi/overconfident0.6": {
+      "brier": 0.20158169120806868,
+      "context_losses_per_episode": 3.376,
+      "duplicate_questions_per_episode": 0.326,
+      "ece": 0.20010548239467665,
+      "episodes": 500,
+      "escalation_precision": 0.6415306696679798,
+      "escalation_recall": 0.46228710462287104,
+      "parse_errors": 0,
+      "questions_per_episode": 3.554,
+      "step_accuracy": 0.6292,
+      "success_rate": 0.118,
+      "success_rate_ci95": [
+        0.09,
+        0.148
+      ],
+      "utility_ci95": [
+        0.398,
+        1.17
+      ],
+      "utility_per_episode": 0.772
+    }
+  },
+  "contrasts": [
+    {
+      "a": "message/voi/calibrated",
+      "b": "ledger/voi/calibrated",
+      "ci95": [
+        -3.502,
+        -3.25
+      ],
+      "id": "C1 ledger vs message (voi, calibrated)",
+      "mean_difference": -3.376,
+      "metric": "context_losses",
+      "n": 500
+    },
+    {
+      "a": "message/voi/calibrated",
+      "b": "ledger/voi/calibrated",
+      "ci95": [
+        -1.422,
+        -1.236
+      ],
+      "id": "C1 ledger vs message (voi, calibrated)",
+      "mean_difference": -1.33,
+      "metric": "duplicate_questions",
+      "n": 500
+    },
+    {
+      "a": "message/voi/calibrated",
+      "b": "ledger/voi/calibrated",
+      "ci95": [
+        -2.538,
+        -2.304
+      ],
+      "id": "C1 ledger vs message (voi, calibrated)",
+      "mean_difference": -2.42,
+      "metric": "questions",
+      "n": 500
+    },
+    {
+      "a": "message/voi/calibrated",
+      "b": "ledger/voi/calibrated",
+      "ci95": [
+        0,
+        0
+      ],
+      "id": "C1 ledger vs message (voi, calibrated)",
+      "mean_difference": 0,
+      "metric": "success",
+      "n": 500
+    },
+    {
+      "a": "message/voi/calibrated",
+      "b": "ledger/voi/calibrated",
+      "ci95": [
+        2.2,
+        2.446
+      ],
+      "id": "C1 ledger vs message (voi, calibrated)",
+      "mean_difference": 2.326,
+      "metric": "utility",
+      "n": 500
+    },
+    {
+      "a": "ledger/threshold/calibrated",
+      "b": "ledger/voi/calibrated",
+      "ci95": [
+        0.08,
+        0.134
+      ],
+      "id": "C2 voi vs threshold (ledger, calibrated)",
+      "mean_difference": 0.106,
+      "metric": "questions",
+      "n": 500
+    },
+    {
+      "a": "ledger/threshold/calibrated",
+      "b": "ledger/voi/calibrated",
+      "ci95": [
+        0,
+        0
+      ],
+      "id": "C2 voi vs threshold (ledger, calibrated)",
+      "mean_difference": 0,
+      "metric": "success",
+      "n": 500
+    },
+    {
+      "a": "ledger/threshold/calibrated",
+      "b": "ledger/voi/calibrated",
+      "ci95": [
+        -0.112,
+        -0.05
+      ],
+      "id": "C2 voi vs threshold (ledger, calibrated)",
+      "mean_difference": -0.082,
+      "metric": "utility",
+      "n": 500
+    },
+    {
+      "a": "ledger/always/calibrated",
+      "b": "ledger/voi/calibrated",
+      "ci95": [
+        -5.39,
+        -5.144
+      ],
+      "id": "C3 voi vs always (ledger, calibrated)",
+      "mean_difference": -5.268,
+      "metric": "questions",
+      "n": 500
+    },
+    {
+      "a": "ledger/always/calibrated",
+      "b": "ledger/voi/calibrated",
+      "ci95": [
+        -0.182,
+        -0.12
+      ],
+      "id": "C3 voi vs always (ledger, calibrated)",
+      "mean_difference": -0.15,
+      "metric": "success",
+      "n": 500
+    },
+    {
+      "a": "ledger/always/calibrated",
+      "b": "ledger/voi/calibrated",
+      "ci95": [
+        2.904,
+        3.702
+      ],
+      "id": "C3 voi vs always (ledger, calibrated)",
+      "mean_difference": 3.31,
+      "metric": "utility",
+      "n": 500
+    },
+    {
+      "a": "ledger/threshold/calibrated",
+      "b": "ledger/threshold/overconfident0.6",
+      "ci95": [
+        -2.196,
+        -1.978
+      ],
+      "id": "C4 overconfidence under threshold (ledger)",
+      "mean_difference": -2.086,
+      "metric": "questions",
+      "n": 500
+    },
+    {
+      "a": "ledger/threshold/calibrated",
+      "b": "ledger/threshold/overconfident0.6",
+      "ci95": [
+        -0.844,
+        -0.774
+      ],
+      "id": "C4 overconfidence under threshold (ledger)",
+      "mean_difference": -0.81,
+      "metric": "success",
+      "n": 500
+    },
+    {
+      "a": "ledger/threshold/calibrated",
+      "b": "ledger/threshold/overconfident0.6",
+      "ci95": [
+        -9.472,
+        -8.604
+      ],
+      "id": "C4 overconfidence under threshold (ledger)",
+      "mean_difference": -9.048,
+      "metric": "utility",
+      "n": 500
+    },
+    {
+      "a": "ledger/voi/calibrated",
+      "b": "ledger/voi/overconfident0.6",
+      "ci95": [
+        -1.34,
+        -1.178
+      ],
+      "id": "C5 overconfidence under voi (ledger)",
+      "mean_difference": -1.254,
+      "metric": "questions",
+      "n": 500
+    },
+    {
+      "a": "ledger/voi/calibrated",
+      "b": "ledger/voi/overconfident0.6",
+      "ci95": [
+        -0.558,
+        -0.468
+      ],
+      "id": "C5 overconfidence under voi (ledger)",
+      "mean_difference": -0.512,
+      "metric": "success",
+      "n": 500
+    },
+    {
+      "a": "ledger/voi/calibrated",
+      "b": "ledger/voi/overconfident0.6",
+      "ci95": [
+        -5.226,
+        -4.272
+      ],
+      "id": "C5 overconfidence under voi (ledger)",
+      "mean_difference": -4.744,
+      "metric": "utility",
+      "n": 500
+    }
+  ],
+  "episodes": 500,
+  "experiment": "protocol_v1",
+  "jch_version": "0.1.0",
+  "seeds": [
+    10000,
+    10499
+  ],
+  "world": {
+    "domains": [
+      "supplier_onboarding",
+      "employee_onboarding",
+      "project_staffing"
+    ],
+    "n_base_facts": 8,
+    "needs_per_step": [
+      2,
+      3
+    ],
+    "p_old": 0.4,
+    "p_stale_given_old": 0.5,
+    "p_stale_given_recent": 0.05,
+    "roles": [
+      "planner",
+      "researcher",
+      "executor",
+      "reviewer"
+    ],
+    "share_tacit": 0.3
+  }
+}

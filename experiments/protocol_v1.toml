@@ -1,0 +1,59 @@
+# Prespecified simulation experiment v1 (see docs/PROTOCOL_V1.md).
+# Do not change after results exist; add a new file for a new protocol.
+
+[experiment]
+name = "protocol_v1"
+episodes = 500
+seed_start = 10000
+bootstrap = 2000
+
+[world]
+n_base_facts = 8
+needs_per_step = [2, 3]
+share_tacit = 0.3
+p_old = 0.4
+p_stale_given_old = 0.5
+p_stale_given_recent = 0.05
+
+[costs]
+interruption_cost = 1.0
+error_cost = 3.0        # step_reward + success_reward / number of steps
+success_reward = 10.0
+step_reward = 1.0
+keep_p = 0.7
+tau = 0.7
+
+[grid]
+context = ["message", "ledger"]
+policy = ["never", "always", "threshold", "voi"]
+overconfidence = [0.0, 0.6]
+
+[[contrasts]]
+id = "C1 ledger vs message (voi, calibrated)"
+a = "message/voi/calibrated"
+b = "ledger/voi/calibrated"
+metrics = ["context_losses", "duplicate_questions", "questions", "success", "utility"]
+
+[[contrasts]]
+id = "C2 voi vs threshold (ledger, calibrated)"
+a = "ledger/threshold/calibrated"
+b = "ledger/voi/calibrated"
+metrics = ["questions", "success", "utility"]
+
+[[contrasts]]
+id = "C3 voi vs always (ledger, calibrated)"
+a = "ledger/always/calibrated"
+b = "ledger/voi/calibrated"
+metrics = ["questions", "success", "utility"]
+
+[[contrasts]]
+id = "C4 overconfidence under threshold (ledger)"
+a = "ledger/threshold/calibrated"
+b = "ledger/threshold/overconfident0.6"
+metrics = ["questions", "success", "utility"]
+
+[[contrasts]]
+id = "C5 overconfidence under voi (ledger)"
+a = "ledger/voi/calibrated"
+b = "ledger/voi/overconfident0.6"
+metrics = ["questions", "success", "utility"]

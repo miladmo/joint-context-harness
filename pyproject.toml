@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "joint-context-harness"
+version = "0.1.0"
+description = "Evaluation harness for context sharing and human escalation in multi-agent systems"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Milad Morad" }]
+keywords = ["multi-agent systems", "evaluation", "human-AI interaction", "escalation",
+            "mixed initiative", "calibration", "LLM agents"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.scripts]
+jch = "jch.cli:main"
+
+[project.urls]
+Repository = "https://github.com/miladmo/joint-context-harness"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jch"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

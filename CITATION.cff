@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "joint-context-harness: Evaluating context sharing and human escalation in multi-agent systems"
+authors:
+  - family-names: Morad
+    given-names: Milad
+    orcid: "https://orcid.org/0009-0001-0693-6905"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/miladmo/joint-context-harness"
+keywords:
+  - multi-agent systems
+  - evaluation
+  - human-AI interaction
+  - escalation
+  - calibration

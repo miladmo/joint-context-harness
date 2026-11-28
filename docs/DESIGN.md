@@ -1,0 +1,69 @@
+# Design
+
+```
+             +--------------------+
+             |  Scenario (world)  |  facts: documented, stale, tacit, derived
+             +---------+----------+  steps: needs -> produces, impact
+                       |
+     +-----------------v-----------------+
+     |              Runner               |  one episode, step by step
+     |  for each needed fact:            |
+     |    1. read context                |---- Context: ledger | lossy messages
+     |    2. otherwise form a belief     |---- Agent: scripted | LLM (backend)
+     |    3. escalation policy decides   |---- Policy: never | always | threshold | voi
+     |    4. ask simulated human?        |---- Human: always correct, costs 1 per question
+     |    5. write to context            |
+     +-----------------+-----------------+
+                       |
+             +---------v----------+
+             |  Metrics, bootstrap |  success, utility, escalation precision and recall,
+             |  paired contrasts   |  context losses, duplicates, Brier, ECE
+             +--------------------+
+```
+
+## Principles
+
+* **Agent and policy are separate.** Agents report a value and a confidence;
+  policies decide whether to ask. Policies can thus be compared with identical
+  agents, and agents with identical policies.
+* **Paired by construction.** Scenario generation, guesses and handoff losses
+  are drawn from hashes of the episode seed, so every condition faces the same
+  random events and differences are attributable to the condition.
+* **Exact reproducibility.** No dependencies beyond the Python standard
+  library; `jch check` reruns an experiment and compares the stored summary.
+* **Costs are explicit.** Interruptions, step errors and success are priced in
+  the configuration, and utility is reported next to task metrics, so that a
+  policy cannot look good by interrupting the human more.
+
+## Extending
+
+* **New agent:** implement `believe(fact, step, scenario, visible, seed)` that
+  returns a `Belief(value, confidence, source)`, and pass a factory to
+  `run_episode(..., agent_factory=...)`.
+* **New policy:** add a rule to `Policy.should_ask`.
+* **New context mechanism:** implement `read`, `write`, `handoff`,
+  `known_anywhere` and `visible` (see `context.py`).
+
+## Language model agents
+
+`LLMAgent` renders the step, the visible context and the documents into a
+prompt and expects `{"value": ..., "confidence": ...}`. Unparseable answers are
+counted (`parse_errors`) and replaced by a recorded guess. The
+`OpenAICompatibleBackend` works with any OpenAI-compatible chat completions
+endpoint and reads the API key from an environment variable (default
+`JCH_API_KEY`), never from files:
+
+```bash
+export JCH_API_KEY=...        # PowerShell: $env:JCH_API_KEY = "..."
+jch llm-episode --base-url https://api.example.org/v1 --model some-model --seed 7
+```
+
+In GitHub Actions, store the key as a repository secret and expose it as an
+environment variable in the workflow.
+
+## Known simplifications
+
+The human always answers correctly and immediately; interruption cost is
+constant; agents ask about single facts; steps run sequentially; one agent per
+role. Each of these is a deliberate starting point and a candidate for later
+protocols.

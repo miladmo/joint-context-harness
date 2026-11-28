@@ -1,0 +1,89 @@
+"""Command line interface.
+
+    jch run experiments/protocol_v1.toml --out results/protocol_v1
+    jch check experiments/protocol_v1.toml results/protocol_v1   # rerun and compare
+    jch demo                                                     # one episode, step by step
+    jch llm-episode --base-url URL --model NAME [--seed 1]       # one episode with LLM agents
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+from .experiment import load_experiment, run_experiment
+from .runner import Condition, run_episode
+from .world import generate_scenario
+
+
+def _print_episode(record: dict) -> None:
+    keys = ("condition", "success", "steps_correct", "questions", "duplicate_questions", "context_losses",
+            "utility", "parse_errors")
+    print(json.dumps({k: record[k] for k in keys}))
+    for step in record["steps"]:
+        print(f"  step {step['step'] + 1} ({step['role']}, impact {step['impact']}): "
+              f"{'correct' if step['correct'] else 'wrong'}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="jch", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    pr = sub.add_parser("run", help="run an experiment file")
+    pr.add_argument("experiment")
+    pr.add_argument("--out", required=True)
+    pc = sub.add_parser("check", help="rerun an experiment and compare with stored results")
+    pc.add_argument("experiment")
+    pc.add_argument("results")
+    pd = sub.add_parser("demo", help="run one scripted episode per condition")
+    pd.add_argument("--seed", type=int, default=7)
+    pl = sub.add_parser("llm-episode", help="run one episode with LLM agents (API key from env)")
+    pl.add_argument("--base-url", required=True)
+    pl.add_argument("--model", required=True)
+    pl.add_argument("--api-key-env", default="JCH_API_KEY")
+    pl.add_argument("--seed", type=int, default=7)
+    pl.add_argument("--context", choices=("ledger", "message"), default="ledger")
+    pl.add_argument("--policy", choices=("never", "always", "threshold", "voi"), default="voi")
+    args = ap.parse_args(argv)
+
+    if args.cmd == "run":
+        result = run_experiment(load_experiment(args.experiment), args.out)
+        print(f"{len(result['conditions'])} conditions x {result['episodes']} episodes -> {args.out}")
+        return 0
+    if args.cmd == "check":
+        stored = json.loads((Path(args.results) / "summary.json").read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            run_experiment(load_experiment(args.experiment), tmp)
+            fresh = json.loads((Path(tmp) / "summary.json").read_text())
+        stored.pop("jch_version", None)
+        fresh.pop("jch_version", None)
+        if stored != fresh:
+            print("Results differ from the stored summary.", file=sys.stderr)
+            return 1
+        print("Stored results reproduced exactly.")
+        return 0
+    if args.cmd == "demo":
+        scenario = generate_scenario(args.seed)
+        print(f"Scenario {scenario.scenario_id}: {len(scenario.steps)} steps")
+        for context in ("message", "ledger"):
+            for policy in ("never", "threshold", "voi"):
+                _print_episode(run_episode(scenario, Condition(context=context, policy=policy), args.seed))
+        return 0
+    if args.cmd == "llm-episode":
+        from .agents import LLMAgent
+        from .backends import OpenAICompatibleBackend
+
+        backend = OpenAICompatibleBackend(args.base_url, args.model, args.api_key_env)
+        scenario = generate_scenario(args.seed)
+        record = run_episode(scenario, Condition(context=args.context, policy=args.policy), args.seed,
+                             agent_factory=lambda role: LLMAgent(role, backend, role))
+        _print_episode(record)
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

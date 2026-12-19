@@ -85,6 +85,21 @@ comparison and whether the agent uses its belief or asks the human. JSON
 traces also include synthetic correctness annotations for evaluation only.
 See [design notes](docs/DESIGN.md#decision-traces).
 
+## LLM integration smoke test
+
+Exercise the real HTTP adapter against a local deterministic mock — no API key,
+network egress or paid calls:
+
+```bash
+python examples/mock_llm_demo.py
+```
+
+The mock uses the chat-completions wire format and synthetic token counts.
+A successful episode demonstrates connectivity and integration, **not** real
+model quality. For an actual model endpoint, use the bounded CLI described in
+[LLM integration](docs/LLM_INTEGRATION.md). Request attempts, provider-reported
+token usage and failures are surfaced separately from task quality.
+
 ## Background
 
 The escalation rule `voi` asks when the expected cost of acting on a wrong value

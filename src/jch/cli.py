@@ -48,6 +48,9 @@ def main(argv: list[str] | None = None) -> int:
     pl.add_argument("--base-url", required=True)
     pl.add_argument("--model", required=True)
     pl.add_argument("--api-key-env", default="JCH_API_KEY")
+    pl.add_argument("--max-calls", type=int, default=20, help="maximum model request attempts per episode")
+    pl.add_argument("--max-tokens", type=int, default=64, help="requested output token ceiling per call")
+    pl.add_argument("--timeout", type=float, default=60, help="socket timeout in seconds")
     pl.add_argument("--seed", type=int, default=7)
     pl.add_argument("--context", choices=("ledger", "message"), default="ledger")
     pl.add_argument("--policy", choices=("never", "always", "threshold", "voi"), default="voi")
@@ -89,13 +92,25 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "llm-episode":
         from .agents import LLMAgent
-        from .backends import OpenAICompatibleBackend
+        from .backends import BackendError, OpenAICompatibleBackend
 
-        backend = OpenAICompatibleBackend(args.base_url, args.model, args.api_key_env)
-        scenario = generate_scenario(args.seed)
-        record = run_episode(scenario, Condition(context=args.context, policy=args.policy), args.seed,
-                             agent_factory=lambda role: LLMAgent(role, backend, role))
+        backend = None
+        try:
+            backend = OpenAICompatibleBackend(args.base_url, args.model, args.api_key_env,
+                                              max_tokens=args.max_tokens, timeout=args.timeout,
+                                              max_calls=args.max_calls)
+            scenario = generate_scenario(args.seed)
+            record = run_episode(scenario, Condition(context=args.context, policy=args.policy), args.seed,
+                                 agent_factory=lambda role: LLMAgent(role, backend, role))
+        except BackendError as error:
+            print(f"Episode aborted: {error}", file=sys.stderr)
+            if backend is not None:
+                print(json.dumps({"model_usage": backend.usage.summary()}), file=sys.stderr)
+            return 1
+        # No calibration claim: the confidence is model-reported.
+        record["condition"] = f"{args.context}/{args.policy}/model-reported"
         _print_episode(record)
+        print(json.dumps({"model_usage": backend.usage.summary()}))
         return 0
     return 2
 

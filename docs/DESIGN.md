@@ -55,11 +55,14 @@ endpoint and reads the API key from an environment variable (default
 
 ```bash
 export JCH_API_KEY=...        # PowerShell: $env:JCH_API_KEY = "..."
-jch llm-episode --base-url https://api.example.org/v1 --model some-model --seed 7
+jch llm-episode --base-url https://api.example.org/v1 --model some-model --seed 7 --max-calls 20
 ```
 
-In GitHub Actions, store the key as a repository secret and expose it as an
-environment variable in the workflow.
+Use a separate, deliberately authorized workflow for paid runs; the ordinary
+test suite uses a local mock only. The backend shares an attempt limit across
+all agent roles, rejects redirects, reports provider token usage and stops on
+transport/envelope errors rather than silently replacing them with guesses.
+See [LLM integration](LLM_INTEGRATION.md) for the contract and limits.
 
 ## Known simplifications
 

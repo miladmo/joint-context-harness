@@ -45,7 +45,7 @@ def _wrong(value: str, seed: int, key: str) -> str:
 
 
 def run_episode(scenario: Scenario, condition: Condition, seed: int, world: WorldConfig | None = None,
-                agent_factory=None) -> dict:
+                agent_factory=None, *, trace: bool = False) -> dict:
     world = world or WorldConfig()
     if agent_factory is None:
         def agent_factory(role: str):
@@ -62,19 +62,26 @@ def run_episode(scenario: Scenario, condition: Condition, seed: int, world: Worl
     parse_errors = 0
     step_results = []
     previous = None
+    events: list[dict] = []
 
     for step in scenario.steps:
         agent = agents[step.role]
         if previous is not None:
-            dropped += ctx.handoff(previous, agent.name, step.index, seed)
+            handoff_drops = ctx.handoff(previous, agent.name, step.index, seed)
+            dropped += handoff_drops
+            if trace:
+                events.append({"type": "handoff", "step": step.index, "sender": previous,
+                               "receiver": agent.name, "dropped": handoff_drops})
         impact = scenario.impact(step)
         all_correct = True
         joint_confidence = 1.0
         for fid in step.needs:
             fact = scenario.facts[fid]
             entry = ctx.read(agent.name, fid)
+            context_hit = entry is not None
+            context_loss = not context_hit and ctx.known_anywhere(fid)
             if entry is None:
-                if ctx.known_anywhere(fid):
+                if context_loss:
                     context_losses += 1
                 belief = agent.believe(fact, step, scenario, ctx.visible(agent.name), seed)
                 parse_errors += int(getattr(belief, "parse_error", False))
@@ -86,6 +93,17 @@ def run_episode(scenario: Scenario, condition: Condition, seed: int, world: Worl
                     wrong_beliefs += 1
             ask = policy.should_ask(entry.confidence, impact, condition.error_cost,
                                     condition.interruption_cost, entry.source == "human")
+            if trace:
+                events.append({
+                    "type": "decision", "step": step.index, "role": step.role, "fact": fid,
+                    "context": "hit" if context_hit else "lost" if context_loss else "new",
+                    "belief": asdict(entry), "policy": condition.policy, "tau": condition.tau,
+                    "impact": impact, "expected_error_cost": (1 - entry.confidence) * impact * condition.error_cost,
+                    "interruption_cost": condition.interruption_cost, "ask": ask,
+                    "duplicate": ask and fid in asked,
+                    "evaluation": {"correct_before": correct_before,
+                                   "correct_after": ask or correct_before},
+                })
             if ask:
                 questions += 1
                 duplicates += int(fid in asked)
@@ -105,7 +123,7 @@ def run_episode(scenario: Scenario, condition: Condition, seed: int, world: Worl
     success = steps_correct == len(scenario.steps)
     utility = (condition.success_reward * success + condition.step_reward * steps_correct
                - condition.interruption_cost * questions)
-    return {
+    record = {
         "seed": seed, "scenario": scenario.scenario_id, "domain": scenario.domain,
         "condition": condition.label, "settings": asdict(condition),
         "success": int(success), "steps_correct": steps_correct, "n_steps": len(scenario.steps),
@@ -115,3 +133,6 @@ def run_episode(scenario: Scenario, condition: Condition, seed: int, world: Worl
         "utility": utility, "calibration": calibration, "parse_errors": parse_errors,
         "steps": step_results,
     }
+    if trace:
+        record["trace"] = {"schema_version": 1, "events": events}
+    return record

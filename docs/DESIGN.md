@@ -67,3 +67,21 @@ The human always answers correctly and immediately; interruption cost is
 constant; agents ask about single facts; steps run sequentially; one agent per
 role. Each of these is a deliberate starting point and a candidate for later
 protocols.
+
+## Decision traces
+
+`run_episode(..., trace=True)` returns a versioned `trace` object with ordered
+handoff and decision events. The default output remains unchanged, so the v1
+experiment can still be reproduced. A decision stores the pre-escalation belief,
+its provenance and author, whether it was visible or lost, policy inputs,
+whether the human was asked and whether the question was repeated. Ground-truth
+correctness is a separate evaluation annotation, not an input to the policy.
+
+The displayed expected error cost is the VOI heuristic, not a prediction of
+actual business losses. The threshold policy instead compares confidence with
+tau; already human-confirmed facts bypass escalation under all policies.
+
+`jch trace` compares the same generated scenario under two context mechanisms
+using scripted agents only. Trace JSON contains fact values; it is intended for
+synthetic data, not for unredacted enterprise logs. Real deployments need a
+data-retention and access-control design before logging such values.

@@ -65,6 +65,26 @@ python -m unittest discover -s tests
 The commands are identical in PowerShell. No dependencies beyond the Python
 standard library.
 
+## Inspect agent decisions
+
+Run a paired, dependency-free demonstration of context loss and human escalation:
+
+```bash
+jch trace --seed 7 --policy voi
+jch trace --seed 7 --policy voi --format json > trace.json
+```
+
+[Example trace: employee onboarding](docs/TRACE_DEMO.md). For this one synthetic
+scenario, both context mechanisms succeed; lossy messages require nine human
+questions (three repeated), while the ledger requires five (none repeated).
+This is an illustrative scripted example, not a real-model result or a new
+statistical estimate.
+
+The trace exposes belief provenance, confidence, handoff drops, the cost
+comparison and whether the agent uses its belief or asks the human. JSON
+traces also include synthetic correctness annotations for evaluation only.
+See [design notes](docs/DESIGN.md#decision-traces).
+
 ## Background
 
 The escalation rule `voi` asks when the expected cost of acting on a wrong value

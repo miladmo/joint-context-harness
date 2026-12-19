@@ -40,6 +40,10 @@ def main(argv: list[str] | None = None) -> int:
     pc.add_argument("results")
     pd = sub.add_parser("demo", help="run one scripted episode per condition")
     pd.add_argument("--seed", type=int, default=7)
+    pt = sub.add_parser("trace", help="compare two scripted context mechanisms with decision traces")
+    pt.add_argument("--seed", type=int, default=7)
+    pt.add_argument("--policy", choices=("never", "always", "threshold", "voi"), default="voi")
+    pt.add_argument("--format", choices=("markdown", "json"), default="markdown")
     pl = sub.add_parser("llm-episode", help="run one episode with LLM agents (API key from env)")
     pl.add_argument("--base-url", required=True)
     pl.add_argument("--model", required=True)
@@ -71,6 +75,17 @@ def main(argv: list[str] | None = None) -> int:
         for context in ("message", "ledger"):
             for policy in ("never", "threshold", "voi"):
                 _print_episode(run_episode(scenario, Condition(context=context, policy=policy), args.seed))
+        return 0
+    if args.cmd == "trace":
+        from .trace import render_report
+
+        scenario = generate_scenario(args.seed)
+        records = [run_episode(scenario, Condition(context=context, policy=args.policy),
+                               args.seed, trace=True) for context in ("message", "ledger")]
+        if args.format == "json":
+            print(json.dumps(records, indent=2))
+        else:
+            print(render_report(records), end="")
         return 0
     if args.cmd == "llm-episode":
         from .agents import LLMAgent
